@@ -27,10 +27,10 @@ windows = { version = "0.61", features = [
 native-windows-gui = {version = "1.0", default-features = false, features = ["animation-timer", "image-decoder"]}
 
 [package.metadata.winres]
-LegalCopyright = "Copyright © 2026 Purslane Tech Pte. Ltd. All rights reserved."
-ProductName = "RustDesk"
-OriginalFilename = "rustdesk.exe"
-FileDescription = "RustDesk Remote Desktop"
+LegalCopyright = "Copyright © 2026 MiApp.cl. Basado en RustDesk (AGPL-3.0)."
+ProductName = "RDesk"
+OriginalFilename = "RDesk-1.5.5-Windows-x64.exe"
+FileDescription = "RDesk - Soporte Remoto by MiApp.cl"
 #ProductVersion = ""
 
 [target.'cfg(target_os="windows")'.build-dependencies]

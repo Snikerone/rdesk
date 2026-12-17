@@ -113,31 +113,24 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
-      - name: Instalar Flutter 3.24.5
-        id: flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: "stable"
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          architecture: x64
-          cache: true
-
-      - name: Configurar PATH de Flutter y motor personalizado Windows x64
+      - name: Instalar Flutter 3.24.5 directo desde Google y motor personalizado Windows x64
         shell: pwsh
         run: |
-          $flutterRoot = "${{ steps.flutter.outputs['CACHE-PATH'] }}"
-          if (-not $flutterRoot -or -not (Test-Path "$flutterRoot\bin\flutter.bat")) {
-            $found = Get-ChildItem "C:\hostedtoolcache\windows\flutter" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
-            if ($found) { $flutterRoot = $found.FullName }
+          $flutterRoot = "C:\flutter"
+          $flutterZip = "$env:RUNNER_TEMP\flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip"
+          Invoke-WebRequest -Uri "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip" -OutFile $flutterZip
+          Expand-Archive -Path $flutterZip -DestinationPath "C:\" -Force
+          Remove-Item -Force $flutterZip -ErrorAction SilentlyContinue
+
+          if (-not (Test-Path "$flutterRoot\bin\flutter.bat")) {
+            throw "No se encontró flutter.bat en $flutterRoot\bin"
           }
-          if (-not $flutterRoot -or -not (Test-Path "$flutterRoot\bin\flutter.bat")) {
-            throw "No se encontró el SDK de Flutter instalado."
-          }
-          Write-Host "Flutter SDK: $flutterRoot"
+          Write-Host "Flutter SDK listo en: $flutterRoot"
           "FLUTTER_ROOT=$flutterRoot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           "$flutterRoot\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           $env:PATH = "$flutterRoot\bin;$env:PATH"
 
+          git config --global --add safe.directory C:/flutter
           flutter --version
           flutter precache --windows
 

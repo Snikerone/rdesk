@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 150">
+  <rect width="550" height="150" rx="16" fill="#16191D"/>
+  <g transform="translate(36, 35)">
+    <path d="M 15 15 L 45 45 L 15 75" fill="none" stroke="#00D094" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="75" cy="75" r="6.5" fill="#00D094"/>
+    <path d="M 105 15 L 130 75" fill="none" stroke="#00D094" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <text x="200" y="88" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="56" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">
+    R<tspan fill="#00D094">Desk</tspan>
+  </text>
+  <text x="202" y="118" font-family="system-ui, -apple-system, 'Segoe UI', 'Inter', sans-serif" font-size="13" font-weight="600" fill="#A1A1AA" letter-spacing="3.2">BY MIAPP.CL · SOPORTE REMOTO</text>
+</svg>

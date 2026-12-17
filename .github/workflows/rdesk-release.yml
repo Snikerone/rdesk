@@ -1,0 +1,25 @@
+name: RDesk Multiplatform Release (MiApp.cl)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Etiqueta del release (ej: rdesk-1.5.5-miapp.1)'
+        required: true
+        default: 'rdesk-1.5.5-miapp.1'
+      upload_artifact:
+        description: 'Publicar instaladores en GitHub Releases'
+        type: boolean
+        default: true
+  push:
+    tags:
+      - 'rdesk-*'
+
+jobs:
+  build-rdesk:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: ${{ inputs.upload_artifact != false }}
+      upload-tag: ${{ inputs.tag_name || github.ref_name }}
+      publish-update-metadata: false

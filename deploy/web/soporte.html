@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soporte Remoto RDesk · MiApp.cl</title>
+  <meta name="description" content="Descarga RDesk by MiApp.cl para recibir soporte técnico remoto seguro en Windows, macOS, Linux y Android.">
+  <link rel="canonical" href="https://www.miapp.cl/soporte">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="dark light">
+  <style>
+    :root {
+      --fondo: #16191D;
+      --hoja: #1F2328;
+      --tarjeta: #262B32;
+      --tinta: #E8EAED;
+      --suave: #A1A1AA;
+      --linea: #30363D;
+      --acento: #00D094;
+      --acento-hover: #00E5A3;
+      --acento-tinta: #111518;
+      --enlace: #00D094;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --fondo: #F3F4F6;
+        --hoja: #FFFFFF;
+        --tarjeta: #F8FAFC;
+        --tinta: #16191D;
+        --suave: #52525B;
+        --linea: #E1E4E8;
+        --acento: #00B884;
+        --acento-hover: #00A173;
+        --acento-tinta: #FFFFFF;
+        --enlace: #007A57;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--tinta);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 56rem; margin: 0 auto; padding: 0 1rem; }
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 0;
+      gap: 1rem;
+    }
+    .marca {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--tinta);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .marca img { border-radius: 7px; box-shadow: 0 0 0 1px var(--linea); }
+    .nav-link { color: var(--suave); text-decoration: none; font-size: 0.92rem; }
+    .nav-link:hover { color: var(--enlace); }
+    .hero {
+      background: var(--hoja);
+      border: 1px solid var(--linea);
+      border-radius: 16px;
+      padding: 2rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 44rem) { .hero { padding: 2.5rem 2.75rem; } }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acento);
+      background: color-mix(in srgb, var(--acento) 14%, transparent);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: clamp(1.75rem, 4.5vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    h1 span { color: var(--acento); }
+    .lead { color: var(--suave); max-width: 60ch; margin: 0 0 1.4rem; font-size: 1.02rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.96rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .btn-primary { background: var(--acento); color: var(--acento-tinta); }
+    .btn-primary:hover { background: var(--acento-hover); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--tinta);
+      border-color: var(--linea);
+    }
+    .btn-secondary:hover { border-color: var(--acento); color: var(--enlace); }
+    .detected-note {
+      margin-top: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--suave);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.9rem;
+      margin: 1.25rem 0 1.75rem;
+    }
+    .card {
+      background: var(--hoja);
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .card.recommended {
+      border-color: var(--acento);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--acento) 35%, transparent);
+    }
+    .card h3 { margin: 0; font-size: 1.05rem; display: flex; align-items: center; justify-content: space-between; }
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--acento);
+      background: color-mix(in srgb, var(--acento) 14%, transparent);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+    }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--suave); flex: 1; }
+    .card a.dl {
+      margin-top: 0.4rem;
+      color: var(--enlace);
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .card a.dl:hover { text-decoration: underline; }
+    .section-box {
+      background: var(--hoja);
+      border: 1px solid var(--linea);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-box h2 { margin: 0 0 1rem; font-size: 1.2rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+    .step {
+      background: var(--tarjeta);
+      border: 1px solid var(--linea);
+      border-radius: 10px;
+      padding: 1rem;
+    }
+    .step-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--acento) 18%, transparent);
+      color: var(--acento);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 0.5rem;
+    }
+    .step h3 { margin: 0 0 0.3rem; font-size: 0.96rem; }
+    .step p { margin: 0; font-size: 0.87rem; color: var(--suave); }
+    .security-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--suave);
+      font-size: 0.93rem;
+    }
+    .security-list li { margin-bottom: 0.4rem; }
+    .security-list strong { color: var(--tinta); }
+    footer {
+      padding: 1.5rem 0 2.5rem;
+      text-align: center;
+      color: var(--suave);
+      font-size: 0.88rem;
+    }
+    footer a { color: var(--enlace); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="marca" href="/">
+        <img src="/favicon.svg" alt="" width="28" height="28">
+        <span>MiApp.cl · RDesk</span>
+      </a>
+      <a class="nav-link" href="/">Volver a MiApp.cl</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge">Soporte Técnico Remoto</div>
+        <h1>Descarga <span>RDesk</span> by MiApp.cl</h1>
+        <p class="lead">
+          Aplicación liviana y segura de soporte remoto basada en RustDesk (código abierto). Descárgala, compártenos tu ID por WhatsApp y aprueba la conexión en 1 clic.
+        </p>
+        <div class="cta-row">
+          <a id="primary-dl" class="btn btn-primary" href="https://wa.me/56934214650?text=Hola%20MiApp.cl,%20necesito%20el%20instalador%20de%20RDesk%20para%20soporte%20remoto" target="_blank" rel="noopener">
+            Descargar RDesk
+          </a>
+          <a class="btn btn-secondary" href="https://wa.me/56934214650?text=Hola%20MiApp.cl,%20necesito%20asistencia%20remota%20con%20RDesk" target="_blank" rel="noopener">
+            Pedir soporte por WhatsApp (+56 9 3421 4650)
+          </a>
+        </div>
+        <p id="detected-note" class="detected-note">Detectando tu sistema operativo...</p>
+      </section>
+
+      <section aria-label="Descargas por sistema operativo">
+        <div class="grid">
+          <article class="card" data-os="windows">
+            <h3>Windows <span class="pill" hidden>Tu equipo</span></h3>
+            <p>Windows 10 / 11 (64-bit). Ejecutable directo sin configuración compleja.</p>
+            <a class="dl" data-asset="windows" href="#descarga">Descargar para Windows →</a>
+          </article>
+          <article class="card" data-os="macos">
+            <h3>macOS <span class="pill" hidden>Tu equipo</span></h3>
+            <p>Compatible con Mac Apple Silicon (M1/M2/M3/M4) e Intel.</p>
+            <a class="dl" data-asset="macos" href="#descarga">Descargar para macOS →</a>
+          </article>
+          <article class="card" data-os="linux">
+            <h3>Linux <span class="pill" hidden>Tu equipo</span></h3>
+            <p>Paquetes .deb (Ubuntu/Debian) y .AppImage para escritorios Linux.</p>
+            <a class="dl" data-asset="linux" href="#descarga">Descargar para Linux →</a>
+          </article>
+          <article class="card" data-os="android">
+            <h3>Android <span class="pill" hidden>Tu equipo</span></h3>
+            <p>Paquete APK oficial para soporte remoto desde o hacia tu celular.</p>
+            <a class="dl" data-asset="android" href="#descarga">Descargar APK Android →</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-box">
+        <h2>¿Cómo funciona el soporte remoto?</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Abre RDesk</h3>
+            <p>Ejecuta el archivo descargado. Verás de inmediato el número de ID de tu equipo.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Envía tu ID a MiApp.cl</h3>
+            <p>Haz clic en <strong>Enviar mi ID por WhatsApp</strong> dentro de RDesk o díctaselo al técnico.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Presiona Aceptar</h3>
+            <p>Ningún técnico puede ingresar sin tu confirmación manual en pantalla. Puedes cortar cuando quieras.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-box">
+        <h2>Seguridad y privacidad garantizadas</h2>
+        <ul class="security-list">
+          <li><strong>Cifrado de extremo a extremo:</strong> toda la sesión viaja cifrada desde tu equipo hasta el del técnico.</li>
+          <li><strong>Confirmación obligatoria en pantalla:</strong> por defecto, RDesk exige que presiones <em>Aceptar</em> en cada conexión.</li>
+          <li><strong>Código abierto verificable:</strong> basado en RustDesk v1.5.5 bajo licencia AGPL-3.0, personalizado por MiApp.cl.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> MiApp.cl — Consultoría TI &amp; Desarrollo Web · Chile<br>
+      <a href="https://wa.me/56934214650" target="_blank" rel="noopener">WhatsApp +56 9 3421 4650</a> ·
+      <a href="mailto:contacto@miapp.cl">contacto@miapp.cl</a> ·
+      <a href="/privacidad">Política de privacidad</a>
+    </footer>
+  </div>
+
+  <script>
+    // Configura aquí tu repositorio de GitHub cuando publiques tu primer release de RDesk
+    // Ejemplo: const RDESK_GITHUB_REPO = 'tu-usuario/rdesk';
+    const RDESK_GITHUB_REPO = '';
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function detectOS() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      if (ua.includes('android')) return 'android';
+      if (ua.includes('win')) return 'windows';
+      if (ua.includes('mac')) return 'macos';
+      if (ua.includes('linux')) return 'linux';
+      return 'windows';
+    }
+
+    const osNames = {
+      windows: 'Windows (64-bit)',
+      macos: 'macOS',
+      linux: 'Linux',
+      android: 'Android (APK)'
+    };
+
+    const currentOs = detectOS();
+    const primaryBtn = document.getElementById('primary-dl');
+    const noteEl = document.getElementById('detected-note');
+
+    const card = document.querySelector(`.card[data-os="${currentOs}"]`);
+    if (card) {
+      card.classList.add('recommended');
+      const pill = card.querySelector('.pill');
+      if (pill) pill.hidden = false;
+    }
+
+    const fallbackWhatsApp = 'https://wa.me/56934214650?text=' + encodeURIComponent(
+      `Hola MiApp.cl, necesito descargar RDesk para ${osNames[currentOs]}.`
+    );
+
+    function setFallbackLinks(releasePageUrl) {
+      const target = releasePageUrl || fallbackWhatsApp;
+      primaryBtn.href = target;
+      primaryBtn.textContent = releasePageUrl
+        ? `Descargar RDesk para ${osNames[currentOs]}`
+        : `Solicitar instalador RDesk (${osNames[currentOs]})`;
+      noteEl.textContent = releasePageUrl
+        ? `Sistema detectado: ${osNames[currentOs]}.`
+        : `Sistema detectado: ${osNames[currentOs]} · Publica tu primer release en GitHub y configura RDESK_GITHUB_REPO en soporte.html para habilitar descarga directa.`;
+      document.querySelectorAll('a.dl').forEach((a) => {
+        a.href = target;
+        a.target = '_blank';
+        a.rel = 'noopener';
+      });
+    }
+
+    async function loadLatestRelease() {
+      if (!RDESK_GITHUB_REPO) {
+        setFallbackLinks(null);
+        return;
+      }
+      const releasePage = `https://github.com/${RDESK_GITHUB_REPO}/releases/latest`;
+      setFallbackLinks(releasePage);
+      try {
+        const res = await fetch(`https://api.github.com/repos/${RDESK_GITHUB_REPO}/releases/latest`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const pick = (regex) => {
+          const found = assets.find((a) => regex.test((a.name || '').toLowerCase()));
+          return found ? found.browser_download_url : releasePage;
+        };
+        const urls = {
+          windows: pick(/(x86_64|x64).*\.exe$|\.exe$/),
+          macos: pick(/(aarch64|arm64).*\.dmg$|\.dmg$/),
+          linux: pick(/(x86_64|amd64).*\.deb$|\.appimage$/),
+          android: pick(/(aarch64|arm64|universal).*\.apk$|\.apk$/)
+        };
+        document.querySelectorAll('a.dl').forEach((a) => {
+          const os = a.getAttribute('data-asset');
+          if (os && urls[os]) a.href = urls[os];
+        });
+        primaryBtn.href = urls[currentOs] || releasePage;
+        const ver = data.tag_name ? ` (${data.tag_name})` : '';
+        primaryBtn.textContent = `Descargar RDesk${ver} para ${osNames[currentOs]}`;
+        noteEl.textContent = `Sistema detectado: ${osNames[currentOs]} · Última versión disponible${ver}.`;
+      } catch (_) {
+        // Mantiene el enlace directo a GitHub Releases si la API no responde.
+      }
+    }
+
+    loadLatestRelease();
+  </script>
+</body>
+</html>

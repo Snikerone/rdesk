@@ -153,6 +153,10 @@ jobs:
         working-directory: flutter
         run: flutter pub get --enforce-lockfile
 
+      - name: Verificar módulos Dart de RDesk antes de compilar C++/Rust
+        working-directory: flutter
+        run: flutter analyze --no-fatal-infos --no-fatal-warnings lib/rdesk/
+
       - name: Instalar Rust 1.75
         uses: dtolnay/rust-toolchain@v1
         with:

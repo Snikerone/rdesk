@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/common.dart' hide Dialog;
 import 'package:flutter_hbb/models/model.dart';
 import 'package:flutter_hbb/rdesk/rdesk_brand.dart';
 import 'package:flutter_hbb/rdesk/session_history.dart';
@@ -549,30 +549,6 @@ class _InfoTile extends StatelessWidget {
 
   const _InfoTile(this.label, this.value);
 
-  Future<void> _saveToHistory() async {
-    _saveDraft();
-    final now = DateTime.now();
-    final elapsed = now.difference(_draft.startedAt);
-    final pi = widget.ffi.ffiModel.pi;
-    final d = _diag;
-    final record = RDeskSessionRecord(
-      id: _draft.recordId,
-      startedAt: _draft.startedAt.toIso8601String(),
-      savedAt: now.toIso8601String(),
-      durationSeconds: elapsed.inSeconds,
-      peerId: widget.peerId,
-      hostname: pi.hostname,
-      username: pi.username,
-      platform: (d['os_detail'] ?? pi.platform).toString(),
-      ticketNumber: _draft.ticketNumber,
-      clientName: _draft.clientName,
-      problem: _draft.problem,
-      resolution: _draft.resolution,
-    );
-    await RDeskHistoryStore.upsert(record);
-    showToast('Atención guardada en el historial de MiApp.cl');
-  }
-
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -619,30 +595,6 @@ class _UsageBar extends StatelessWidget {
     required this.ratio,
     required this.isDark,
   });
-
-  Future<void> _saveToHistory() async {
-    _saveDraft();
-    final now = DateTime.now();
-    final elapsed = now.difference(_draft.startedAt);
-    final pi = widget.ffi.ffiModel.pi;
-    final d = _diag;
-    final record = RDeskSessionRecord(
-      id: _draft.recordId,
-      startedAt: _draft.startedAt.toIso8601String(),
-      savedAt: now.toIso8601String(),
-      durationSeconds: elapsed.inSeconds,
-      peerId: widget.peerId,
-      hostname: pi.hostname,
-      username: pi.username,
-      platform: (d['os_detail'] ?? pi.platform).toString(),
-      ticketNumber: _draft.ticketNumber,
-      clientName: _draft.clientName,
-      problem: _draft.problem,
-      resolution: _draft.resolution,
-    );
-    await RDeskHistoryStore.upsert(record);
-    showToast('Atención guardada en el historial de MiApp.cl');
-  }
 
   @override
   Widget build(BuildContext context) {

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_hbb/common.dart';
+import 'package:flutter_hbb/common.dart' hide Dialog;
 import 'package:flutter_hbb/desktop/pages/connection_page.dart';
 import 'package:flutter_hbb/models/server_model.dart';
 import 'package:flutter_hbb/rdesk/rdesk_brand.dart';
@@ -31,9 +31,6 @@ class RDeskQuickSupportCard extends StatelessWidget {
         builder: (context, model, _) {
           final deviceId = model.serverId.text.trim();
           final password = model.serverPasswd.text.trim();
-          final usesPassword = model.approveMode != 'click' &&
-              model.verificationMethod != kUsePermanentPassword &&
-              password.isNotEmpty;
           return Container(
             margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             padding: const EdgeInsets.all(10),

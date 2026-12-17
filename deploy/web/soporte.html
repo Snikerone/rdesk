@@ -338,62 +338,89 @@
       `Hola MiApp.cl, necesito descargar RDesk para ${osNames[currentOs]}.`
     );
 
-    function setFallbackLinks(releasePageUrl) {
-      const target = releasePageUrl || fallbackWhatsApp;
-      primaryBtn.href = target;
-      primaryBtn.textContent = releasePageUrl
-        ? `Descargar RDesk para ${osNames[currentOs]}`
-        : `Solicitar instalador RDesk (${osNames[currentOs]})`;
-      noteEl.textContent = releasePageUrl
-        ? `Sistema detectado: ${osNames[currentOs]}.`
-        : `Sistema detectado: ${osNames[currentOs]} · Escríbenos por WhatsApp para recibir el instalador.`;
+    function setWhatsAppFallback() {
+      primaryBtn.href = fallbackWhatsApp;
+      primaryBtn.target = '_blank';
+      primaryBtn.rel = 'noopener';
+      primaryBtn.removeAttribute('download');
+      primaryBtn.textContent = `Solicitar instalador RDesk (${osNames[currentOs]})`;
+      noteEl.textContent = `Sistema detectado: ${osNames[currentOs]} · Instalador en preparación; pídelo directo por WhatsApp.`;
       document.querySelectorAll('a.dl').forEach((a) => {
-        a.href = target;
+        const os = a.getAttribute('data-asset') || currentOs;
+        a.href = 'https://wa.me/56934214650?text=' + encodeURIComponent(
+          `Hola MiApp.cl, necesito el instalador de RDesk para ${osNames[os] || os}.`
+        );
         a.target = '_blank';
         a.rel = 'noopener';
+        a.removeAttribute('download');
       });
     }
 
-    async function fetchLatestOrPrerelease(repo) {
-      const latestRes = await fetch(`https://api.github.com/repos/${repo}/releases/latest`);
-      if (latestRes.ok) return await latestRes.json();
-      const listRes = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=1`);
-      if (!listRes.ok) return null;
-      const list = await listRes.json();
-      return Array.isArray(list) && list.length > 0 ? list[0] : null;
+    function applyDirectDownload(el, url, label) {
+      el.href = url;
+      el.removeAttribute('target');
+      el.removeAttribute('rel');
+      el.setAttribute('download', '');
+      if (label) el.textContent = label;
+    }
+
+    async function fetchReleasesWithAssets(repo) {
+      const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=10`);
+      if (!res.ok) return [];
+      const list = await res.json();
+      return Array.isArray(list) ? list : [];
     }
 
     async function loadLatestRelease() {
-      if (!RDESK_GITHUB_REPO) {
-        setFallbackLinks(null);
-        return;
-      }
-      const releasePage = `https://github.com/${RDESK_GITHUB_REPO}/releases`;
-      setFallbackLinks(releasePage);
+      setWhatsAppFallback();
+      if (!RDESK_GITHUB_REPO) return;
       try {
-        const data = await fetchLatestOrPrerelease(RDESK_GITHUB_REPO);
-        if (!data) return;
-        const assets = Array.isArray(data.assets) ? data.assets : [];
-        const pick = (regex) => {
-          const found = assets.find((a) => regex.test((a.name || '').toLowerCase()));
-          return found ? found.browser_download_url : (data.html_url || releasePage);
+        const releases = await fetchReleasesWithAssets(RDESK_GITHUB_REPO);
+        if (!releases.length) return;
+
+        const matchers = {
+          windows: /(x86_64|x64).*\.(exe|msi)$|\.(exe|msi)$/,
+          macos: /(aarch64|arm64).*\.dmg$|\.dmg$/,
+          linux: /(x86_64|amd64).*\.deb$|\.appimage$/,
+          android: /(aarch64|arm64|universal).*\.apk$|\.apk$/
         };
-        const urls = {
-          windows: pick(/(x86_64|x64).*\.exe$|\.exe$/),
-          macos: pick(/(aarch64|arm64).*\.dmg$|\.dmg$/),
-          linux: pick(/(x86_64|amd64).*\.deb$|\.appimage$/),
-          android: pick(/(aarch64|arm64|universal).*\.apk$|\.apk$/)
-        };
+
+        const foundUrls = {};
+        let foundTag = '';
+        for (const rel of releases) {
+          const assets = Array.isArray(rel.assets) ? rel.assets : [];
+          for (const [os, regex] of Object.entries(matchers)) {
+            if (foundUrls[os]) continue;
+            const asset = assets.find((a) => regex.test((a.name || '').toLowerCase()));
+            if (asset && asset.browser_download_url) {
+              foundUrls[os] = asset.browser_download_url;
+              if (!foundTag && rel.tag_name) foundTag = rel.tag_name;
+            }
+          }
+        }
+
         document.querySelectorAll('a.dl').forEach((a) => {
           const os = a.getAttribute('data-asset');
-          if (os && urls[os]) a.href = urls[os];
+          if (os && foundUrls[os]) {
+            applyDirectDownload(a, foundUrls[os], `Descargar directo para ${osNames[os]} ↓`);
+          } else if (os) {
+            a.textContent = 'En preparación · Pedir por WhatsApp →';
+          }
         });
-        primaryBtn.href = urls[currentOs] || data.html_url || releasePage;
-        const ver = data.tag_name ? ` (${data.tag_name})` : '';
-        primaryBtn.textContent = `Descargar RDesk${ver} para ${osNames[currentOs]}`;
-        noteEl.textContent = `Sistema detectado: ${osNames[currentOs]} · Última versión disponible${ver}.`;
+
+        if (foundUrls[currentOs]) {
+          const ver = foundTag ? ` (${foundTag})` : '';
+          applyDirectDownload(
+            primaryBtn,
+            foundUrls[currentOs],
+            `Descargar RDesk${ver} para ${osNames[currentOs]}`
+          );
+          noteEl.textContent = `Sistema detectado: ${osNames[currentOs]} · Descarga directa en 1 clic${ver}.`;
+        } else {
+          noteEl.textContent = `Sistema detectado: ${osNames[currentOs]} · Instalador en compilación; mientras tanto te lo enviamos por WhatsApp.`;
+        }
       } catch (_) {
-        // Mantiene el enlace directo a GitHub Releases si la API no responde.
+        // Nunca redirige al usuario a páginas técnicas de GitHub; mantiene WhatsApp como respaldo.
       }
     }
 

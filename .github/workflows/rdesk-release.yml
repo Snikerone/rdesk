@@ -5,6 +5,7 @@ on:
     inputs:
       tag_name:
         description: 'Etiqueta del release (ej: rdesk-1.5.5-miapp.1)'
+        type: string
         required: true
         default: 'rdesk-1.5.5-miapp.1'
       upload_artifact:
@@ -20,6 +21,6 @@ jobs:
     uses: ./.github/workflows/flutter-build.yml
     secrets: inherit
     with:
-      upload-artifact: ${{ inputs.upload_artifact != false }}
+      upload-artifact: ${{ github.event_name == 'push' || inputs.upload_artifact }}
       upload-tag: ${{ inputs.tag_name || github.ref_name }}
       publish-update-metadata: false
